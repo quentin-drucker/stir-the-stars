@@ -1,9 +1,9 @@
 # Stir the Stars
 
 A galaxy of up to a million glowing particles that you can stir by hand and play with sound: built-in music,
+whatever your computer is playing, your own files, or your voice.
 
 **[Play it](https://quentin-drucker.github.io/stir-the-stars/)**
-whatever your computer is playing, your own files, or your voice.
 
 ## Run it
 
