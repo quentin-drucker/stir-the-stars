@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stir the Stars</title>
+<meta name="description" content="A galaxy of particles you can stir by hand and play with music, your computer's sound or your voice.">
+<meta name="theme-color" content="#05030f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305030f'/%3E%3Cg fill='none' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M16 16c4-5 11-1 9 6' stroke='%23ff3d81'/%3E%3Cpath d='M16 16c-4 5-11 1-9-6' stroke='%2338e1ff'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="stage" aria-label="Particles that move with the sound"></canvas>
+
+<main id="ui" class="ui">
+  <h1 class="brand">Stir the Stars
+    <svg class="swoosh" viewBox="0 0 440 46" aria-hidden="true"><path d="M8 24C90 6 210 4 318 18c40 5 74 16 96 8 16-6 12-22-2-20-13 2-14 18-1 19"/></svg>
+  </h1>
+
+  <div class="tools">
+    <button data-do="looks" title="Compare interface looks (L for the next one)">Looks</button>
+    <button data-do="panel" aria-expanded="true">Controls</button>
+    <button data-do="full">Full screen</button>
+  </div>
+
+  <div class="panel">
+    <section class="tracks" aria-label="Music"></section>
+    <fieldset class="shapes"><legend>Shape</legend></fieldset>
+    <fieldset class="tune"><legend>Feel</legend>
+      <label class="slider"><span>Reaction</span><i class="dial"></i><input type="range" data-tune="react" min="0" max="2" step="0.05" value="1"></label>
+      <label class="slider"><span>Swirl</span><i class="dial"></i><input type="range" data-tune="swirl" min="0" max="3" step="0.05" value="1"></label>
+      <label class="slider"><span>Glow</span><i class="dial"></i><input type="range" data-tune="glow" min="0" max="2" step="0.05" value="1"></label>
+      <label class="detail"><span>Stars</span>
+        <select data-tune="detail">
+          <option value="auto">Automatic</option>
+          <option value="256">65 thousand</option>
+          <option value="512">262 thousand</option>
+          <option value="768">590 thousand</option>
+          <option value="1024">1 million</option>
+        </select></label>
+    </fieldset>
+  </div>
+
+  <div class="dock">
+    <section class="now" aria-label="Player">
+      <button class="play" data-do="play" aria-label="Play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4l13 8-13 8z"/><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      </button>
+      <button class="next" data-do="next" aria-label="Next track">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l10 8-10 8zM16 4h3v16h-3z"/></svg>
+      </button>
+      <p class="title"><b></b><span></span></p>
+      <label class="slider volume"><span>Volume</span><i class="dial"></i><input type="range" data-tune="volume" min="0" max="1" step="0.02" value="0.8"></label>
+    </section>
+    <section class="source" aria-label="What the stars listen to">
+      <button data-source="music">Built-in music</button>
+      <button data-source="computer">This computer</button>
+      <button data-source="file">Play a file</button>
+      <button data-do="voice" aria-pressed="false">Voice</button>
+    </section>
+    <div class="signal" aria-hidden="true">
+      <div class="meter" data-k="bass"><i></i><span>Bass</span></div>
+      <div class="meter" data-k="mid"><i></i><span>Mids</span></div>
+      <div class="meter" data-k="high"><i></i><span>Highs</span></div>
+      <div class="meter" data-k="voice"><i></i><span>Voice</span></div>
+    </div>
+  </div>
+</main>
+
+<p id="note" role="status"></p>
+<input id="file" type="file" accept="audio/*" hidden>
+
+<dialog id="gallery" aria-labelledby="gallery-title">
+  <header>
+    <h2 id="gallery-title">Pick a look</h2>
+    <p>Same controls, six different objects. Choosing one applies it right away, and you can come back any time.</p>
+    <button data-do="close">Close</button>
+  </header>
+  <div class="cards"></div>
+</dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
